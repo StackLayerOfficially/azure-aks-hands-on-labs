@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   name: stacklayer-beta-v3-deployment
   labels:
-    app: stacklayer-canary
+    app: stacklayer-beta
     version: v3
 spec:
   replicas: 2
