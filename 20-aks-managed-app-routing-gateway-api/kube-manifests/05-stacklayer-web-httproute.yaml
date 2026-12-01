@@ -1,0 +1,21 @@
+# Purpose: Standard Kubernetes Gateway API HTTPRoute targeting Genesis Core (v1)
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: stacklayer-web-httproute
+  namespace: default
+spec:
+  parentRefs:
+    - kind: Gateway
+      name: stacklayer-managed-gateway
+      namespace: default
+  hostnames:
+    - "web.stacklayer.cyou"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: stacklayer-web-v1-service
+          port: 80
