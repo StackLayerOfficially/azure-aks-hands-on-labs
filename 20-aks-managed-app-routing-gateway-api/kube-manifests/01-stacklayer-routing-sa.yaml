@@ -1,0 +1,10 @@
+# Purpose: Workload Identity ServiceAccount used by Gateway TLS and ClusterExternalDNS
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: stacklayer-routing-sa
+  namespace: default
+  annotations:
+    azure.workload.identity/client-id: "8a42c91e-3f07-4b88-9c12-71e04b93a511"
+  labels:
+    azure.workload.identity/use: "true"
