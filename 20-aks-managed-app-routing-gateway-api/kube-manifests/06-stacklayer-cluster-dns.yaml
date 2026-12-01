@@ -1,0 +1,15 @@
+# Purpose: Optional ClusterExternalDNS automating Azure DNS records for web.stacklayer.cyou
+apiVersion: approuting.kubernetes.azure.com/v1alpha1
+kind: ClusterExternalDNS
+metadata:
+  name: stacklayer-azure-dns
+spec:
+  resourceName: stacklayer-azure-dns
+  resourceNamespace: default
+  dnsZoneResourceIDs:
+    - /subscriptions/REPLACE_WITH_YOUR_SUB_ID/resourceGroups/stacklayer-aks-rg/providers/Microsoft.Network/dnszones/stacklayer.cyou
+  resourceTypes:
+    - gateway
+  identity:
+    type: workloadIdentity
+    serviceAccount: stacklayer-routing-sa
