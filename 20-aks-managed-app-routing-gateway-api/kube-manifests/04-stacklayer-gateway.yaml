@@ -1,0 +1,21 @@
+# Purpose: Managed Istio Gateway API listener with automated Azure Key Vault HTTPS TLS
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: stacklayer-managed-gateway
+  namespace: default
+spec:
+  gatewayClassName: approuting-istio
+  listeners:
+    - name: https
+      hostname: "web.stacklayer.cyou"
+      port: 443
+      protocol: HTTPS
+      tls:
+        mode: Terminate
+        options:
+          kubernetes.azure.com/tls-cert-keyvault-uri: "https://stacklayerkv-28419.vault.azure.net/certificates/stacklayer-web-cert"
+          kubernetes.azure.com/tls-cert-service-account: "stacklayer-routing-sa"
+      allowedRoutes:
+        namespaces:
+          from: Same
