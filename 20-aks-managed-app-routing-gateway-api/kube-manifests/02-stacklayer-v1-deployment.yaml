@@ -1,0 +1,25 @@
+# Purpose: Deploys Stack Layer Genesis Core (v1) Web Tier
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stacklayer-web-v1-deployment
+  labels:
+    app: stacklayer-web
+    version: v1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: stacklayer-web
+      version: v1
+  template:
+    metadata:
+      labels:
+        app: stacklayer-web
+        version: v1
+    spec:
+      containers:
+        - name: stacklayer-web-nginx
+          image: stacklayer/kubernetes:nginx-v1
+          ports:
+            - containerPort: 80
