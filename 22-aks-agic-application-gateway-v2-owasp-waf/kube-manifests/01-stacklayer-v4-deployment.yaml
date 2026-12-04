@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stacklayer-web-v4
+  namespace: default
+  labels:
+    app: stacklayer-web-v4
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: stacklayer-web-v4
+  template:
+    metadata:
+      labels:
+        app: stacklayer-web-v4
+    spec:
+      containers:
+        - name: prism-web
+          image: stacklayer/kubernetes:nginx-v4
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 150m
+              memory: 128Mi
