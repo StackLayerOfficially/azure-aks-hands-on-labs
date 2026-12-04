@@ -6,7 +6,7 @@ spec:
   resourceName: stacklayer-azure-dns
   resourceNamespace: default
   dnsZoneResourceIDs:
-    - /subscriptions/bc25e583-a0e4-45c6-8f36-88c443ebec1f/resourceGroups/stacklayer-aks-rg/providers/Microsoft.Network/dnszones/stacklayer.cyou
+    - /subscriptions/REPLACE_WITH_SUB_ID/resourceGroups/stacklayer-aks-rg/providers/Microsoft.Network/dnszones/stacklayer.cyou
   resourceTypes:
     - gateway
   identity:
