@@ -4,7 +4,7 @@ metadata:
   name: stacklayer-agic-ingress
   namespace: default
   annotations:
-    appgw.ingress.kubernetes.io/waf-policy-for-path: "/subscriptions/bc25e583-a0e4-45c6-8f36-88c443ebec1f/resourceGroups/stacklayer-aks-rg/providers/Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies/stacklayer-owasp-waf-policy"
+    appgw.ingress.kubernetes.io/waf-policy-for-path: "REPLACE_WITH_WAF_POLICY_ID"
     appgw.ingress.kubernetes.io/health-probe-path: "/"
 spec:
   ingressClassName: azure-application-gateway
