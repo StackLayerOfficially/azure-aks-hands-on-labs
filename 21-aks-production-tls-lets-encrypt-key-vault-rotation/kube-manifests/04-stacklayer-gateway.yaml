@@ -1,0 +1,27 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: stacklayer-managed-gateway
+  namespace: default
+spec:
+  gatewayClassName: approuting-istio
+  listeners:
+    - name: http
+      hostname: web.stacklayer.cyou
+      port: 80
+      protocol: HTTP
+      allowedRoutes:
+        namespaces:
+          from: Same
+    - name: https
+      hostname: web.stacklayer.cyou
+      port: 443
+      protocol: HTTPS
+      allowedRoutes:
+        namespaces:
+          from: Same
+      tls:
+        mode: Terminate
+        options:
+          kubernetes.azure.com/tls-cert-keyvault-uri: https://stacklayerkv-15749.vault.azure.net/certificates/stacklayer-web-cert
+          kubernetes.azure.com/tls-cert-service-account: stacklayer-routing-sa
