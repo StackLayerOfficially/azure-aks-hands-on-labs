@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: stacklayer-web-v4-service
+  namespace: default
+  labels:
+    app: stacklayer-web-v4
+spec:
+  type: ClusterIP
+  selector:
+    app: stacklayer-web-v4
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
