@@ -23,5 +23,5 @@ spec:
       tls:
         mode: Terminate
         options:
-          kubernetes.azure.com/tls-cert-keyvault-uri: https://stacklayerkv-15749.vault.azure.net/certificates/stacklayer-web-cert
+          kubernetes.azure.com/tls-cert-keyvault-uri: https://REPLACE_WITH_KV_NAME.vault.azure.net/certificates/stacklayer-web-cert
           kubernetes.azure.com/tls-cert-service-account: stacklayer-routing-sa
