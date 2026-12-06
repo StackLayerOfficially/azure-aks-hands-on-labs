@@ -1,0 +1,17 @@
+# Purpose: Internal ClusterIP Service for Apex Edition (v5)
+apiVersion: v1
+kind: Service
+metadata:
+  name: stacklayer-v5-svc
+  namespace: default
+  labels:
+    app: stacklayer-v5
+spec:
+  type: ClusterIP
+  selector:
+    app: stacklayer-v5
+    version: v5
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
