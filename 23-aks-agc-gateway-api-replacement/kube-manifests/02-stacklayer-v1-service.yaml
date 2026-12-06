@@ -1,0 +1,17 @@
+# Purpose: Internal ClusterIP Service for Genesis Core (v1)
+apiVersion: v1
+kind: Service
+metadata:
+  name: stacklayer-v1-svc
+  namespace: default
+  labels:
+    app: stacklayer-v1
+spec:
+  type: ClusterIP
+  selector:
+    app: stacklayer-v1
+    version: v1
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
