@@ -1,0 +1,9 @@
+# Purpose: Managed Azure Application Gateway for Containers (AGC) control plane CRD
+apiVersion: alb.networking.azure.io/v1
+kind: ApplicationLoadBalancer
+metadata:
+  name: stacklayer-agc-alb
+  namespace: default
+spec:
+  associations:
+    - REPLACE_WITH_ALB_SUBNET_ID
