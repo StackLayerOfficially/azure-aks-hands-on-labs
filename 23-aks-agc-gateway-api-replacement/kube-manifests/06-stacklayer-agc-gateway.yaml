@@ -1,0 +1,18 @@
+# Purpose: Kubernetes Gateway API frontend listener backed by Azure AGC
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: stacklayer-agc-gateway
+  namespace: default
+  annotations:
+    alb.networking.azure.io/alb-namespace: default
+    alb.networking.azure.io/alb-name: stacklayer-agc-alb
+spec:
+  gatewayClassName: azure-alb-external
+  listeners:
+    - name: http-listener
+      port: 80
+      protocol: HTTP
+      allowedRoutes:
+        namespaces:
+          from: Same
