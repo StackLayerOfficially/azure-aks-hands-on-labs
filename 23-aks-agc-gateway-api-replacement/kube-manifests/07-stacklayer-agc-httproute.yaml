@@ -1,0 +1,35 @@
+# Purpose: Gateway API HTTPRoute with /apex URLRewrite and 80/20 canary split on /
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: stacklayer-agc-httproute
+  namespace: default
+spec:
+  parentRefs:
+    - name: stacklayer-agc-gateway
+      namespace: default
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /apex
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            path:
+              type: ReplacePrefixMatch
+              replacePrefixMatch: /
+      backendRefs:
+        - name: stacklayer-v5-svc
+          port: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: stacklayer-v1-svc
+          port: 80
+          weight: 80
+        - name: stacklayer-v5-svc
+          port: 80
+          weight: 20
