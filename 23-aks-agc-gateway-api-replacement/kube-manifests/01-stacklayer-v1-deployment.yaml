@@ -1,0 +1,33 @@
+# Purpose: Baseline Genesis Core (v1) web deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stacklayer-v1-deploy
+  namespace: default
+  labels:
+    app: stacklayer-v1
+    version: v1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: stacklayer-v1
+      version: v1
+  template:
+    metadata:
+      labels:
+        app: stacklayer-v1
+        version: v1
+    spec:
+      containers:
+        - name: stacklayer-web
+          image: stacklayer/kubernetes:nginx-v1
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "100m"
+              memory: "128Mi"
