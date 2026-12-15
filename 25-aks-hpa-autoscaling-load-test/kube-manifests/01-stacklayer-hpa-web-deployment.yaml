@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stacklayer-hpa-web-deployment
+  labels:
+    app: stacklayer-hpa-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: stacklayer-hpa-web
+  template:
+    metadata:
+      labels:
+        app: stacklayer-hpa-web
+    spec:
+      containers:
+        - name: genesis-core-container
+          image: stacklayer/kubernetes:nginx-v1
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "20m"
+              memory: "64Mi"
+            limits:
+              cpu: "100m"
+              memory: "128Mi"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 3
+            periodSeconds: 5
