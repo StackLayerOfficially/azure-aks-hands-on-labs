@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: stacklayer-user-web-service
+  labels:
+    app: stacklayer-user-web
+spec:
+  type: LoadBalancer
+  selector:
+    app: stacklayer-user-web
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80

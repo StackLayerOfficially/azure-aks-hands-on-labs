@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: stacklayer-spot-web-service
+  labels:
+    app: stacklayer-spot-web
+spec:
+  type: LoadBalancer
+  selector:
+    app: stacklayer-spot-web
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
