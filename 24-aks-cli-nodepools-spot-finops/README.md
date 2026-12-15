@@ -10,7 +10,7 @@ In production Kubernetes environments, co-locating core cluster controllers (`co
 
 For in-depth architectural diagrams, CoreDNS resolution packet walks, comparison tables, and Azure Portal visual verification, refer to our companion publication:
 
-* Official Guide: [Azure AKS Production Clusters with Azure CLI: Node Pools, Node Selectors & Spot FinOps](PLACEHOLDER_BLOG_POST_URL)
+* Official Guide: [Azure AKS Production Clusters with Azure CLI: Node Pools, Node Selectors & Spot FinOps](https://stacklayer.blogspot.com/2026/12/azure-aks-cli-node-pools-node-selectors-spot-finops.html)
 
 ---
 
