@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stacklayer-vpa-app
+  namespace: stacklayer-finops
+  labels:
+    app: stacklayer-vpa-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: stacklayer-vpa-app
+  template:
+    metadata:
+      labels:
+        app: stacklayer-vpa-app
+    spec:
+      containers:
+        - name: stacklayer-web
+          image: stacklayer/kubernetes:nginx-v1
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
