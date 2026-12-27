@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stacklayer-ca-app
+  namespace: stacklayer-autoscale
+  labels:
+    app: stacklayer-ca-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: stacklayer-ca-app
+  template:
+    metadata:
+      labels:
+        app: stacklayer-ca-app
+    spec:
+      containers:
+        - name: web-app
+          image: stacklayer/kubernetes:nginx-v1
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "450m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "384Mi"
