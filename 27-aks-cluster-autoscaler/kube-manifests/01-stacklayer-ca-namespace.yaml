@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: stacklayer-autoscale
+  labels:
+    platform: stacklayer
+    workload: cluster-autoscaler
